@@ -196,12 +196,24 @@ final class ApiResponseMapper
      */
     private static function decodeBody(ResponseInterface $response): array
     {
+        $raw = trim((string) $response->getBody());
+
         try {
-            $payload = JsonHelper::decode((string) $response->getBody());
+            $payload = JsonHelper::decode($raw);
         } catch (\Throwable) {
-            return [];
+            return $raw === '' ? [] : ['message' => $raw];
         }
 
-        return is_array($payload) ? $payload : [];
+        if (is_array($payload)) {
+            return $payload;
+        }
+
+        if (is_string($payload)) {
+            $payload = trim($payload);
+
+            return $payload === '' ? [] : ['message' => $payload];
+        }
+
+        return [];
     }
 }

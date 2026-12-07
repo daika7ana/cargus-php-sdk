@@ -10,6 +10,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Align `Client::withTimeout()`'s return type to `: self`, matching every sibling SDK.
 
+### Fixed
+
+- Error messages now surface a bare JSON string or plain-text error body (for example `Invalid PostalCode`) instead of the generic `Validation failed` / `Unexpected HTTP status 500`.
+- `Address::fromArray()` and `ParcelCode::fromArray()` treat empty or whitespace-only numeric strings as `null` instead of `0`.
+
 ## [1.1.0] - 2026-11-26
 
 ### Changed

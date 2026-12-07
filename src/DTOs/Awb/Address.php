@@ -97,7 +97,11 @@ final readonly class Address
     {
         $value = $data[$pascal] ?? $data[$camel] ?? null;
 
-        return $value === null ? null : (int) $value;
+        if ($value === null || (is_string($value) && trim($value) === '')) {
+            return null;
+        }
+
+        return (int) $value;
     }
 
     /**

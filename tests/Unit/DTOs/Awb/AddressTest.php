@@ -35,4 +35,12 @@ final class AddressTest extends TestCase
 
         self::assertSame(['Name' => 'Acme', 'LocalityId' => 3], $address->toArray());
     }
+
+    public function testFromArrayTreatsEmptyNumericStringsAsNull(): void
+    {
+        $address = Address::fromArray(['LocationId' => '', 'CountyId' => '   ']);
+
+        self::assertNull($address->locationId);
+        self::assertNull($address->countyId);
+    }
 }

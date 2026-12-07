@@ -36,4 +36,19 @@ final class ParcelCodeTest extends TestCase
     {
         self::assertSame(['Code' => 'P1', 'Type' => 0], (new ParcelCode('P1', 0))->toArray());
     }
+
+    public function testFromArrayTreatsEmptyNumericStringsAsNull(): void
+    {
+        $parcelCode = ParcelCode::fromArray([
+            'Code' => 'P1',
+            'Type' => 1,
+            'Weight' => '',
+            'Length' => ' ',
+            'NetAmount' => '',
+        ]);
+
+        self::assertNull($parcelCode->weight);
+        self::assertNull($parcelCode->length);
+        self::assertNull($parcelCode->netAmount);
+    }
 }

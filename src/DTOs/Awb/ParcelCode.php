@@ -25,13 +25,43 @@ final readonly class ParcelCode
         return new self(
             code: (string) ($data['Code'] ?? $data['code'] ?? ''),
             type: (int) ($data['Type'] ?? $data['type'] ?? 0),
-            weight: isset($data['Weight']) ? (float) $data['Weight'] : (isset($data['weight']) ? (float) $data['weight'] : null),
-            length: isset($data['Length']) ? (int) $data['Length'] : (isset($data['length']) ? (int) $data['length'] : null),
-            width: isset($data['Width']) ? (int) $data['Width'] : (isset($data['width']) ? (int) $data['width'] : null),
-            height: isset($data['Height']) ? (int) $data['Height'] : (isset($data['height']) ? (int) $data['height'] : null),
+            weight: self::floatOrNull($data, 'Weight', 'weight'),
+            length: self::intOrNull($data, 'Length', 'length'),
+            width: self::intOrNull($data, 'Width', 'width'),
+            height: self::intOrNull($data, 'Height', 'height'),
             parcelContent: isset($data['ParcelContent']) ? (string) $data['ParcelContent'] : (isset($data['parcelContent']) ? (string) $data['parcelContent'] : null),
-            netAmount: isset($data['NetAmount']) ? (float) $data['NetAmount'] : (isset($data['netAmount']) ? (float) $data['netAmount'] : null),
+            netAmount: self::floatOrNull($data, 'NetAmount', 'netAmount'),
         );
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private static function intOrNull(array $data, string $pascal, string $camel): ?int
+    {
+        $value = self::raw($data, $pascal, $camel);
+
+        return $value === null ? null : (int) $value;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private static function floatOrNull(array $data, string $pascal, string $camel): ?float
+    {
+        $value = self::raw($data, $pascal, $camel);
+
+        return $value === null ? null : (float) $value;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private static function raw(array $data, string $pascal, string $camel): mixed
+    {
+        $value = $data[$pascal] ?? $data[$camel] ?? null;
+
+        return is_string($value) && trim($value) === '' ? null : $value;
     }
 
     /**
